@@ -1,4 +1,4 @@
-# Espionage Island (Adventure D) — Amstrad CPC disassembly
+# Espionage Island (Adventure D) — Amstrad CPC Disassembly
 
 This project documents the Amstrad CPC version of *Espionage Island*, a text
 adventure in which a reconnaissance mission over an enemy island goes wrong. It
