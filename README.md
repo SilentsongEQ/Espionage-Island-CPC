@@ -5,6 +5,9 @@ adventure in which a reconnaissance mission over an enemy island goes wrong. It
 includes an annotated Z80 assembly listing and an interactive browser for
 exploring the engine and game data.
 
+The annotated listing reassembles to 17,250 bytes that match the game region
+extracted from a running Amstrad CPC snapshot.
+
 Browse [SilentsongEQ/Espionage-Island-CPC][repository] on GitHub.
 
 ## Explore the project
