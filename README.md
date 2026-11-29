@@ -19,6 +19,6 @@ exploring the engine and game data.
 
 ## Credits
 
-The original game was written by Charles Cecil for Artic Computing.
-The CPC version credits Dollarsoft for the 1985 conversion.
+The original game was written by Charles Cecil for Artic Computing.\
+The CPC version credits Dollarsoft for the 1985 conversion.\
 The disassembly is by **ANDY PRICE**.
