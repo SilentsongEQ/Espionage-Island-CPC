@@ -1,0 +1,24 @@
+# Espionage Island (Adventure D) — Amstrad CPC disassembly
+
+This project documents the Amstrad CPC version of *Espionage Island*, a text
+adventure in which a reconnaissance mission over an enemy island goes wrong. It
+includes an annotated Z80 assembly listing and an interactive browser for
+exploring the engine and game data.
+
+## Explore the project
+
+- [`espionage.asm`](espionage.asm) is the annotated listing. Start at `INIT:`
+  (`$5E2C`) to follow game startup, then explore the command parser, rule
+  interpreter, and CPC firmware calls. The listing also labels room
+  descriptions, objects, messages, and movement tables.
+- [`Code Browser/`](Code%20Browser/) contains the interactive companion site.
+  Clone or download the repository and open
+  [`Code Browser/index.html`](Code%20Browser/index.html) in a web browser. Click
+  a routine or data label, follow cross-references, or jump to an address using
+  search or the memory map. The site works offline.
+
+## Credits
+
+The original game was written by Charles Cecil for Artic Computing.
+The CPC version credits Dollarsoft for the 1985 conversion.
+The disassembly is by **ANDY PRICE**.

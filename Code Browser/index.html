@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An interactive browser for the annotated Espionage Island Amstrad CPC disassembly.">
+  <title>Espionage Island · Code Browser</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="disassembly.js"></script>
+  <script defer src="browser.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#INIT"><span class="brand-icon" aria-hidden="true">⌘</span> Espionage Island</a>
+    <span class="top-divider"></span>
+    <span class="top-caption">Code browser</span>
+    <button class="top-search" id="focus-search" type="button"><span aria-hidden="true">⌕</span> Find a symbol <kbd>Ctrl K</kbd></button>
+    <button class="button entry-link" id="about-button" type="button">About</button>
+  </header>
+  <section class="project">
+    <div>
+      <p class="eyebrow">AMSTRAD CPC <span></span> Z80</p>
+      <h1>Espionage Island</h1>
+      <p class="project-description">Explore the annotated disassembly of Adventure D.</p>
+    </div>
+    <dl class="project-stats">
+      <div><dt>IMAGE RANGE</dt><dd id="range-stat"></dd></div>
+      <div><dt>IMAGE SIZE</dt><dd id="size-stat"></dd></div>
+      <div><dt>ENTRY POINT</dt><dd><a href="#INIT" class="mono">$5E2C <span aria-hidden="true">↗</span></a></dd></div>
+    </dl>
+  </section>
+  <section class="map" aria-labelledby="map-heading">
+    <div class="map-head">
+      <h2 id="map-heading">Memory map</h2>
+      <div class="legend" aria-label="Memory map legend">
+        <span><i class="swatch code"></i>Code</span>
+        <span><i class="swatch data"></i>Data</span>
+        <span><i class="swatch text"></i>Text</span>
+        <span><i class="swatch other"></i>Workspace / fill</span>
+      </div>
+    </div>
+    <label class="sr-only" for="memory-slider">Jump to an address in the captured game image</label>
+    <div class="map-track" id="map-track">
+      <div class="map-segments" id="map-segments" aria-hidden="true"></div>
+      <div class="map-marker" id="map-marker" aria-hidden="true"></div>
+      <input type="range" id="memory-slider" step="1">
+      <output class="map-tooltip" id="map-tooltip" hidden></output>
+    </div>
+    <div class="map-axis mono" id="map-axis" aria-hidden="true"></div>
+  </section>
+  <main class="workspace">
+    <nav class="panel navigator" aria-label="Browse symbols">
+      <div class="panel-heading">
+        <h2>Explorer</h2>
+        <span class="count mono" id="symbol-count"></span>
+      </div>
+      <div class="search">
+        <label class="sr-only" for="search">Find a symbol or address</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Symbol or address…" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="filters" id="filters" aria-label="Symbol types">
+        <button type="button" data-filter="routine" aria-pressed="true">Routines</button>
+        <button type="button" data-filter="data" aria-pressed="false">Data</button>
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+      </div>
+      <details class="shortcuts" id="shortcuts">
+        <summary>Data shortcuts</summary>
+        <div id="shortcut-links"></div>
+      </details>
+      <div class="symbol-results" id="symbol-results" tabindex="0" aria-label="Symbols"></div>
+    </nav>
+    <section class="panel source" aria-labelledby="source-title">
+      <div class="panel-heading source-heading">
+        <div class="source-breadcrumb"><span class="file-icon" aria-hidden="true">≡</span><h2 id="source-title">espionage.asm</h2><span class="source-path" id="source-path"></span></div>
+        <div class="source-tools">
+          <button class="button" id="source-mode" type="button" aria-pressed="false">Full listing</button>
+          <button class="button" id="bytes-toggle" type="button" aria-pressed="true">Bytes</button>
+        </div>
+      </div>
+      <div class="source-columns" aria-hidden="true"><span>ADDR</span><span class="byte-head">HEX BYTES</span><span>ASSEMBLY</span></div>
+      <div class="code-scroll" id="code-scroll" tabindex="0" aria-label="Assembly source"><div class="code" id="code"></div></div>
+      <div class="source-footer">
+        <button class="button" id="previous" type="button">← Previous</button>
+        <span class="mono" id="source-status"></span>
+        <button class="button" id="next" type="button">Next →</button>
+      </div>
+    </section>
+    <aside class="panel inspector" aria-labelledby="inspector-heading">
+      <div class="panel-heading">
+        <h2 id="inspector-heading">Inspector</h2>
+        <button class="button" id="copy-link" type="button">Copy link</button>
+      </div>
+      <div class="inspector-scroll" id="inspector" aria-live="polite"></div>
+    </aside>
+  </main>
+  <dialog id="about">
+    <form method="dialog"><button class="button close-dialog" aria-label="Close about">×</button></form>
+    <h2>About this disassembly</h2>
+    <p id="about-source"></p>
+    <p>Choose a routine or data label, follow an operand in the listing, or click the memory map. The inspector lists references within the annotated source.</p>
+    <p>The captured game image contains <span id="about-bytes"></span> bytes. Firmware calls show their documented entry points.</p>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to browse the disassembly.</p></noscript>
+</body>
+</html>
