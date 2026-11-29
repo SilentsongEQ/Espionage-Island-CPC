@@ -17,6 +17,8 @@ exploring the engine and game data.
   a routine or data label, follow cross-references, or jump to an address using
   search or the memory map. The site works offline.
 
+![Code browser showing the INIT routine](screenshots/code-browser.jpg)
+
 ## Credits
 
 The original game was written by Charles Cecil for Artic Computing.\
