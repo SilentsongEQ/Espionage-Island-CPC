@@ -23,8 +23,10 @@ Browse [SilentsongEQ/Espionage-Island-CPC][repository] on GitHub.
 
 ## Credits
 
-The original game was written by Charles Cecil for Artic Computing.\
+The original game was written by [Charles Cecil][charles-cecil] for
+Artic Computing.\
 The CPC version credits Dollarsoft for the 1985 conversion.\
 The disassembly is by **ANDY PRICE**.
 
 [repository]: https://github.com/SilentsongEQ/Espionage-Island-CPC
+[charles-cecil]: https://en.wikipedia.org/wiki/Charles_Cecil
