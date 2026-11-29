@@ -5,7 +5,7 @@
 ; Author reference: https://en.wikipedia.org/wiki/Charles_Cecil
 ; Amstrad CPC conversion credited in-game to Dollarsoft (1985).
 ; Disassembly by ANDY PRICE, November 2026.
-; GitHub: https://github.com/SilentsongEQ
+; GitHub: https://github.com/SilentsongEQ/Espionage-Island-CPC
 ;
 ; Game introduction (adapted from the ZX Spectrum cassette sleeves)
 ; You are on a reconnaissance mission over an enemy island in the South

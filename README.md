@@ -5,6 +5,8 @@ adventure in which a reconnaissance mission over an enemy island goes wrong. It
 includes an annotated Z80 assembly listing and an interactive browser for
 exploring the engine and game data.
 
+Browse [SilentsongEQ/Espionage-Island-CPC][repository] on GitHub.
+
 ## Explore the project
 
 - [`espionage.asm`](espionage.asm) is the annotated listing. Start at `INIT:`
@@ -24,3 +26,5 @@ exploring the engine and game data.
 The original game was written by Charles Cecil for Artic Computing.\
 The CPC version credits Dollarsoft for the 1985 conversion.\
 The disassembly is by **ANDY PRICE**.
+
+[repository]: https://github.com/SilentsongEQ/Espionage-Island-CPC
